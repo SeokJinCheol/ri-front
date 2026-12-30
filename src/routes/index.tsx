@@ -9,6 +9,7 @@ import DocumentDetail from '@/pages/documents/detail';
 import DocumentsPage from '@/pages/documents';
 import HomePage from '@/pages/home';
 import ChatPage from '@/pages/chat';
+import PlaygroundPage from '@/pages/playground';
 import LoginPage from '@/pages/login';
 import RootLayout from '@/components/templates/root-layout';
 import AuthLayout from '@/components/templates/auth-layout';
@@ -180,6 +181,10 @@ export const AppRoutes = () => {
                     <Route
                         path="/documents"
                         element={ <DocumentsPage /> }
+                    />
+                    <Route
+                        path="/playground"
+                        element={ <PlaygroundPage /> }
                     />
                     <Route
                         path="/chat"

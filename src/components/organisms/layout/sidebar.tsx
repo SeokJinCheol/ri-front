@@ -1,6 +1,7 @@
 import { useLocale } from '@/providers/locale-provider';
 import {
     FileText,
+    FlaskConical,
     FolderOpen,
     Layers,
     LayoutDashboard,
@@ -44,6 +45,12 @@ const Sidebar = () => {
             description: t('components.organisms.layout.sidebar.003'),
             to: '/documents',
             icon: FileText,
+        },
+        {
+            title: t('nav.playground'),
+            description: t('playground.description'),
+            to: '/playground',
+            icon: FlaskConical,
         },
         {
             title: t('nav.chat'),
