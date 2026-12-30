@@ -14,6 +14,8 @@ export interface DocumentRecord {
     updated_at: string;
     embedding_size_bytes: number;
     status: 'completed';
+    policy_version: number;
+    needs_reprocessing: boolean;
 }
 
 export async function listDocuments(projectId: string, signal?: AbortSignal, indexId?: string) {

@@ -8,6 +8,8 @@ export interface Citation {
     content: string;
     score: number;
     available: boolean;
+    index_id: string | null;
+    needs_reprocessing: boolean;
 }
 export interface Conversation {
     id: string;

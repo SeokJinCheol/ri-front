@@ -50,6 +50,15 @@ function Sources({ sources }: { sources: Citation[] }) {
                             </span>
                         </summary>
                         {
+                            source.needs_reprocessing && (
+                                <p className="mt-2 text-sm text-amber-600 dark:text-amber-400">
+                                    {
+                                        t('index.policy.sourceWarning')
+                                    }
+                                </p>
+                            )
+                        }
+                        {
                             source.available ? (
                                 (
                                     <>

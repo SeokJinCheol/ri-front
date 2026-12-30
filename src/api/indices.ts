@@ -1,5 +1,13 @@
 import { api } from '@/lib/api';
 
+export interface IndexPolicy {
+    document_type: 'general' | 'regulation' | 'specification' | 'manual';
+    chunk_strategy: 'fixed' | 'paragraph' | 'section';
+    chunk_size: number;
+    chunk_overlap: number;
+    search_mode: 'vector' | 'hybrid';
+}
+
 export interface IndexRecord {
     id: string;
     project_id: string;
@@ -10,8 +18,11 @@ export interface IndexRecord {
     created_at: string;
     updated_at: string;
     document_count: number;
+    policy: IndexPolicy;
+    policy_version: number;
 }
 export interface IndexInput {
+    policy?: IndexPolicy;
     name: string;
     description: string;
     service_id: string;

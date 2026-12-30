@@ -13,6 +13,7 @@ import { useServiceList } from '@/hooks/use-service-list';
 import { useAuth } from '@/providers/auth-provider';
 import { serviceRole } from '@/pages/services/types';
 import { apiError } from '@/lib/api';
+import { defaultPolicy, PolicyFields, PolicySummary } from './policy';
 
 function Back() {
     const { t } = useLocale();
@@ -180,6 +181,7 @@ function IndexCreate({ projectId }: { projectId: string }) {
     const [serviceId, setServiceId] = useState(search.get('service_id') ?? '');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
+    const [policy, setPolicy] = useState(defaultPolicy);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
     const busy = useRef(false);
@@ -201,6 +203,7 @@ function IndexCreate({ projectId }: { projectId: string }) {
                 description: description.trim(),
                 service_id: service.id,
                 service_name: service.name,
+                policy,
             });
             navigate(`/index/${saved.id}`, { replace: true });
         } catch (err) {
@@ -345,6 +348,10 @@ function IndexCreate({ projectId }: { projectId: string }) {
                             )
                         }
                     </div>
+                    <PolicyFields
+                        value={ policy }
+                        onChange={ setPolicy }
+                    />
                     <div className="flex gap-2">
                         <Button
                             type="submit"
@@ -394,6 +401,7 @@ function IndexDetail({ projectId }: { projectId: string }) {
     const [editing, setEditing] = useState(false);
     const [editName, setEditName] = useState('');
     const [editDescription, setEditDescription] = useState('');
+    const [editPolicy, setEditPolicy] = useState(defaultPolicy);
     const [saving, setSaving] = useState(false);
     const [deleting, setDeleting] = useState(false);
     const [refresh, setRefresh] = useState(0);
@@ -502,6 +510,7 @@ function IndexDetail({ projectId }: { projectId: string }) {
                                             setEditing(true);
                                             setEditName(index.name);
                                             setEditDescription(index.description);
+                                            setEditPolicy(index.policy);
                                         }
                                     }
                                 >
@@ -522,6 +531,22 @@ function IndexDetail({ projectId }: { projectId: string }) {
                                     }
                                 </Button>
                             </div>
+                            <PolicySummary
+                                policy={ index.policy }
+                                version={ index.policy_version }
+                            />
+                            {
+                                documents.some((doc) => doc.needs_reprocessing) && (
+                                    <p
+                                        role="status"
+                                        className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm"
+                                    >
+                                        {
+                                            t('index.policy.reprocessHint')
+                                        }
+                                    </p>
+                                )
+                            }
                             {
                                 editing && (
                                     <form
@@ -541,10 +566,12 @@ function IndexDetail({ projectId }: { projectId: string }) {
                                                             description: editDescription,
                                                             service_id: index.service_id,
                                                             service_name: index.service_name,
+                                                            policy: editPolicy,
                                                         },
                                                     );
                                                     setIndex(updated);
                                                     setEditing(false);
+                                                    setRefresh((value) => value + 1);
                                                 } catch (err) {
                                                     setError(apiError(err));
                                                 } finally {
@@ -584,6 +611,11 @@ function IndexDetail({ projectId }: { projectId: string }) {
                                                 (event) => setEditDescription(event.target.value)
                                             }
                                             maxLength={ 500 }
+                                            disabled={ saving }
+                                        />
+                                        <PolicyFields
+                                            value={ editPolicy }
+                                            onChange={ setEditPolicy }
                                             disabled={ saving }
                                         />
                                         <div className="flex gap-2">
@@ -682,6 +714,24 @@ function IndexDetail({ projectId }: { projectId: string }) {
                                                                                 doc.filename
                                                                             }
                                                                         </Link>
+                                                                        <p
+                                                                            className="text-xs text-muted-foreground"
+                                                                        >
+                                                                            {
+                                                                                t(
+                                                                                    'index.policy.documentVersion',
+                                                                                    {
+                                                                                        version:
+                                                                                            doc.policy_version,
+                                                                                    },
+                                                                                )
+                                                                            }
+                                                                            {
+                                                                                doc.needs_reprocessing
+                                                                                    ? ` · ${t('index.policy.reprocess')}`
+                                                                                    : ''
+                                                                            }
+                                                                        </p>
                                                                         <p
                                                                             className="text-xs text-muted-foreground"
                                                                         >

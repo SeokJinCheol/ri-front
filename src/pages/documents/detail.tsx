@@ -82,6 +82,23 @@ function Detail({ projectId, documentId }: { projectId: string; documentId: stri
             {
                 doc && (
                     <>
+                        <p className="text-sm text-muted-foreground">
+                            {
+                                t('index.policy.documentVersion', { version: doc.policy_version })
+                            }
+                        </p>
+                        {
+                            doc.needs_reprocessing && (
+                                <p
+                                    role="status"
+                                    className="rounded-lg border border-amber-500/40 p-3 text-sm"
+                                >
+                                    {
+                                        t('index.policy.reprocessHint')
+                                    }
+                                </p>
+                            )
+                        }
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="space-y-2">
                                 <h1 className="break-all text-2xl font-semibold">

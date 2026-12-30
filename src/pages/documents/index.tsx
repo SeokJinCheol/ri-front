@@ -15,6 +15,7 @@ import {
 import { apiError } from '@/lib/api';
 import { useProjectStore } from '@/stores/use-project-store';
 import { DeleteDocumentDialog } from './delete-dialog';
+import { PolicySummary } from '@/pages/indices/policy';
 
 const DocumentsPage = () => {
     const { t, dateLocale } = useLocale();
@@ -410,6 +411,14 @@ const DocumentsPage = () => {
                             </div>
                         )
                     }
+                    {
+                        selectedIndex && (
+                            <PolicySummary
+                                policy={ selectedIndex.policy }
+                                version={ selectedIndex.policy_version }
+                            />
+                        )
+                    }
                     <input
                         ref={ input }
                         id="document-file"
@@ -771,6 +780,17 @@ const DocumentsPage = () => {
                                                                 document.filename
                                                             }
                                                         </Link>
+                                                        {
+                                                            document.needs_reprocessing && (
+                                                                <p
+                                                                    className="text-xs text-amber-600 dark:text-amber-400"
+                                                                >
+                                                                    {
+                                                                        t('index.policy.reprocess')
+                                                                    }
+                                                                </p>
+                                                            )
+                                                        }
                                                         <p
                                                             className="text-xs text-muted-foreground"
                                                         >
