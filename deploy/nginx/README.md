@@ -7,7 +7,8 @@
 - RI Vite 개발 서버: 5174 (여동: 5173)
 
 프런트엔드 폴더에서 `npm run build:nginx`로 빌드합니다. 이 모드는
-Electron 없이 `/ri-rag/` 경로로 빌드하고 `http://true-iron.co.kr/ri-rag/api/v1/`로 API를 요청합니다.
+Electron 없이 `/ri-rag/` 경로로 빌드하고 현재 접속 주소의 `/ri-rag/api/v1/`로 API를 요청합니다.
+IP·localhost·도메인 접속 모두 같은 출처의 Nginx를 사용하므로 별도 도메인 DNS나 교차 출처 CORS 허용이 필요하지 않습니다.
 
 백엔드는 `ri-back` 폴더에서 실행합니다:
 

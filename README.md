@@ -56,7 +56,7 @@ Electron 전용 빌드는 상대 정적 자산 경로(`./`)와 HashRouter를 사
 
 ## 백엔드 API 주소 설정
 
-기본 API 주소는 `http://true-iron.co.kr/ri-rag/api/v1/`입니다. Electron과 웹 프론트는 이 서버의 Nginx를 통해 백엔드를 호출합니다. `/ri-rag`는 배포 경로이고 `/api/v1`은 백엔드 API 접두사입니다. 로컬 백엔드 연결은 개발 모드에서만 재설정할 수 있습니다.
+Electron의 기본 API 주소는 `http://true-iron.co.kr/ri-rag/api/v1/`입니다. Nginx 웹 빌드는 현재 접속 주소의 `/ri-rag/api/v1/`로 백엔드를 호출하므로 IP로 접속해도 같은 서버를 사용합니다. `/ri-rag`는 배포 경로이고 `/api/v1`은 백엔드 API 접두사입니다.
 
 ### 배포 빌드 주소 고정
 
@@ -106,8 +106,8 @@ npm run test:electron-config
 
 ## 로컬 실행과 API 테스트
 
-배포 기본값은 `http://true-iron.co.kr/ri-rag/api/v1/`을 유지합니다.
-헬스 체크 테스트는 localhost로 로컬 Nginx를 호출합니다. 개발 화면과 Electron 앱의 API endpoint는 실행 위치와 관계없이 도메인을 사용합니다.
+Electron 배포 기본값은 `http://true-iron.co.kr/ri-rag/api/v1/`을 유지합니다.
+헬스 체크 테스트는 localhost로 로컬 Nginx를 호출합니다. Nginx 웹 빌드는 현재 접속 주소의 `/ri-rag/api/v1/`을 사용하고, 개발 화면과 Electron 앱은 각 모드의 API 설정을 사용합니다.
 
 ```bash
 # Axios 경로 결합과 localhost Nginx 헬스 체크 검증
